@@ -1,4 +1,4 @@
-input#menu-toggle.menu-checkbox(type='checkbox')
+input#menu-toggle.menu-checkbox(type='checkbox', aria-label='Toggle navigation menu')
 
 header.header
   .l-container.header__inner
@@ -10,7 +10,7 @@ header.header
         span.header__phone-number +1 234 5555-55-55
         +icon('phone', 24, 24)
 
-      label.header__burger(for='menu-toggle', aria-label='Open menu', tabindex='0')
+      label.header__burger(for='menu-toggle', tabindex='0')
         span.header__burger-default
           +icon('burger', 24, 24)
         span.header__burger-hover
@@ -21,7 +21,7 @@ aside.menu(aria-label='Mobile navigation')
     .menu__top
       a.menu__logo(href='#top', aria-label='Bang & Olufsen home')
         +icon('logo', 152, 20)
-      label.menu__close(for='menu-toggle', aria-label='Close menu', tabindex='0')
+      label.menu__close(for='menu-toggle', tabindex='0')
         +icon('close', 24, 24)
 
     nav.menu__nav
