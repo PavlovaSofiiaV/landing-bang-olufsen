@@ -1,7 +1,7 @@
 @use '../abstracts' as *;
 
 .categories {
-  padding-top: 48px;
+  padding-top: 44px;
   padding-bottom: 96px;
 
   @include mq('tablet') {
@@ -31,10 +31,6 @@
 
   &__btn {
     grid-column: 1 / -1;
-
-    @include mq('tablet') {
-      grid-column: span 3;
-    }
 
     @include mq('desktop') {
       grid-column: span 4;

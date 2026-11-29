@@ -2,8 +2,23 @@ mixin icon(name, width = 24, height = 24)
   svg(width=width, height=height, aria-hidden='true')&attributes(attributes)
     use(href=`#icon-${name}`)
 
-mixin picture(name, alt, width = 600, height = 600, lazy = true, priority = false)
+mixin picture(name, alt, width = 600, height = 600, lazy = true, priority = false, tablet = false)
   picture&attributes(attributes)
+    if tablet
+      source(
+        media='(min-width: 744px) and (max-width: 1259px)',
+        srcset=`/src/assets/images/${name}-tablet.avif`,
+        type='image/avif'
+      )
+      source(
+        media='(min-width: 744px) and (max-width: 1259px)',
+        srcset=`/src/assets/images/${name}-tablet.webp`,
+        type='image/webp'
+      )
+      source(
+        media='(min-width: 744px) and (max-width: 1259px)',
+        srcset=`/src/assets/images/${name}-tablet.jpg`
+      )
     source(srcset=`/src/assets/images/${name}.avif`, type='image/avif')
     source(srcset=`/src/assets/images/${name}.webp`, type='image/webp')
     img(

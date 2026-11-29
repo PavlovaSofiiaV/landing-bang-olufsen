@@ -26,6 +26,16 @@
     &:hover {
       opacity: 0.75;
     }
+
+    > svg {
+      width: 152px;
+      height: 16px;
+
+      @include mq('tablet') {
+        width: 228px;
+        height: 24px;
+      }
+    }
   }
 
   &__actions {
@@ -43,6 +53,16 @@
     align-items: center;
     gap: 8px;
     color: var(--color-text-primary);
+
+    > svg {
+      width: 24px;
+      height: 24px;
+
+      @include mq('tablet') {
+        width: 32px;
+        height: 32px;
+      }
+    }
   }
 
   &__phone-number {
@@ -76,6 +96,26 @@
     height: 24px;
     color: var(--color-text-primary);
     cursor: pointer;
+
+    @include mq('tablet') {
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  &__burger-default,
+  &__burger-hover {
+    display: inline-flex;
+
+    > svg {
+      width: 24px;
+      height: 24px;
+
+      @include mq('tablet') {
+        width: 32px;
+        height: 32px;
+      }
+    }
   }
 
   &__burger-hover {
@@ -90,16 +130,5 @@
   &__burger:hover &__burger-hover,
   &__burger:focus-visible &__burger-hover {
     display: inline-flex;
-  }
-
-  .header__logo svg,
-  .header__logo .icon {
-    width: 152px;
-    height: 16px;
-
-    @media (width >= 744px) {
-      width: 228px;
-      height: 24px;
-    }
   }
 }

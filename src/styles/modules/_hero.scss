@@ -1,19 +1,26 @@
+@use '../abstracts' as *;
+
 .hero {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  height: 100vh;
-  min-height: 480px;
+  width: 100%;
+  height: 568px;
   padding-bottom: 40px;
   overflow: hidden;
 
-  @media (width >= 744px) {
+  @include mq('tablet') {
+    height: 993px;
     padding-bottom: 64px;
   }
 
+  @include mq('desktop') {
+    height: 720px;
+  }
+
   &__media,
-  picture {
+  &__picture {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -22,7 +29,7 @@
     height: 100%;
   }
 
-  img {
+  &__picture > img {
     display: block;
     width: 100%;
     height: 100%;
@@ -31,18 +38,17 @@
     object-position: center center;
   }
 
-  h1,
   &__title {
     font-size: 36px;
     font-weight: 700;
     line-height: 1;
     color: var(--color-text-inverse);
 
-    @media (width >= 744px) {
+    @include mq('tablet') {
       font-size: 48px;
     }
 
-    @media (width >= 1260px) {
+    @include mq('desktop') {
       font-size: 56px;
     }
   }

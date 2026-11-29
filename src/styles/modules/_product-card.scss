@@ -31,14 +31,24 @@
   }
 
   &__desc {
-    margin-bottom: 12px;
+    margin: 0 0 12px;
     font-size: 16px;
     line-height: 1.4;
+    letter-spacing: 0.15px;
     color: var(--color-text-primary);
+
+    @include mq('tablet') {
+      margin-bottom: 32px;
+    }
+
+    @include mq('desktop') {
+      max-width: 280px;
+      margin-bottom: 12px;
+    }
   }
 
   &__price {
-    margin-top: auto;
+    margin: 0;
     font-size: 16px;
     font-weight: 700;
     line-height: 1.4;
